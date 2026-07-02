@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESTEH TOPUP | Layanan Top Up Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .bg-custom-dark { background: radial-gradient(circle at center, #0f172a 0%, #020617 100%); }
+    </style>
+</head>
+<body class="bg-custom-dark text-white min-h-screen">
+
+    <header class="p-6 border-b border-blue-900/50 flex justify-center items-center">
+        <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-blue-600">
+            ESTEH TOPUP
+        </h1>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <div id="app-container">
+            <div id="game-selection">
+                <h2 class="text-xl font-semibold mb-6 text-blue-300 text-center">Pilih Layanan Anda</h2>
+                
+                <h3 class="text-lg font-medium mb-4 text-gray-400">Top Up Game</h3>
+                <div id="game-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-10"></div>
+
+                <h3 class="text-lg font-medium mb-4 text-gray-400">Top Up E-Wallet (Coming Soon)</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-10 opacity-50 cursor-not-allowed">
+                    <button class="p-4 bg-gray-900 rounded-xl border border-gray-800 text-center"><div>💰</div><div class="font-semibold text-sm">DANA</div></button>
+                    <button class="p-4 bg-gray-900 rounded-xl border border-gray-800 text-center"><div>💳</div><div class="font-semibold text-sm">GoPay</div></button>
+                    <button class="p-4 bg-gray-900 rounded-xl border border-gray-800 text-center"><div>🛍️</div><div class="font-semibold text-sm">ShopeePay</div></button>
+                    <button class="p-4 bg-gray-900 rounded-xl border border-gray-800 text-center"><div>🟣</div><div class="font-semibold text-sm">OVO</div></button>
+                </div>
+
+                <h3 class="text-lg font-medium mb-4 text-gray-400">Isi Pulsa (Coming Soon)</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl mx-auto opacity-50 cursor-not-allowed">
+                    <button class="p-4 bg-gray-900 rounded-xl border border-gray-800 text-center"><div>📱</div><div class="font-semibold text-sm">XL</div></button>
+                    <button class="p-4 bg-gray-900 rounded-xl border border-gray-800 text-center"><div>📱</div><div class="font-semibold text-sm">Telkomsel</div></button>
+                    <button class="p-4 bg-gray-900 rounded-xl border border-gray-800 text-center"><div>📱</div><div class="font-semibold text-sm">Smartfren</div></button>
+                    <button class="p-4 bg-gray-900 rounded-xl border border-gray-800 text-center"><div>📱</div><div class="font-semibold text-sm">By.U</div></button>
+                    <button class="p-4 bg-gray-900 rounded-xl border border-gray-800 text-center"><div>📱</div><div class="font-semibold text-sm">Indosat</div></button>
+                    <button class="p-4 bg-gray-900 rounded-xl border border-gray-800 text-center"><div>📱</div><div class="font-semibold text-sm">Tri</div></button>
+                </div>
+            </div>
+
+            <div id="product-list" class="hidden max-w-2xl mx-auto">
+                <button onclick="showGames()" class="mb-4 text-blue-400 hover:text-white transition-colors flex items-center gap-2">&larr; Kembali ke Menu Utama</button>
+                <div id="products-container" class="bg-gray-900 border border-blue-900/50 p-6 rounded-2xl shadow-xl"></div>
+            </div>
+        </div>
+    </main>
+
+    <div class="fixed bottom-6 right-6">
+        <a href="https://wa.me/6281234567890" target="_blank" class="bg-blue-600 hover:bg-blue-500 text-white p-4 rounded-full shadow-lg shadow-blue-900/50 transition-all flex items-center justify-center">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.591 5.52 0 10.016-4.496 10.019-10.015.003-5.519-4.496-10.014-10.015-10.014-5.517 0-10.014 4.495-10.017 10.014-.002 2.053.606 3.997 1.649 5.684l-1.056 3.856 3.93-1.031z"/></svg>
+        </a>
+    </div>
+
+    <script>
+        const games = {
+            'ff': { name: 'Free Fire', diamonds: [{ qty: '5 💎', price: 'Rp1.000' }, { qty: '10 💎', price: 'Rp2.000' }, { qty: '1000 💎', price: 'Rp126.000' }], note: "✅ Proses 1–5 Menit\n✅ Kirim UID saja" },
+            'ffmax': { name: 'Free Fire Max', diamonds: [{ qty: '5 💎', price: 'Rp1.000' }, { qty: '1000 💎', price: 'Rp130.300' }], note: "✅ Proses 1–5 Menit\n✅ Kirim UID saja" },
+            'mlbb': { name: 'MLBB', diamonds: [{ qty: '28 💎', price: 'Rp8.800' }, { qty: '300 💎', price: 'Rp80.000' }], note: "✅ Kirim ID + Server" },
+            'delta': { name: 'Delta Force', comingSoon: true },
+            'blood': { name: 'Blood Strike', comingSoon: true }
+        };
+
+        function initGameGrid() {
+            const grid = document.getElementById('game-grid');
+            grid.innerHTML = Object.keys(games).map(id => `
+                <button onclick="showProducts('${id}')" class="p-6 bg-gray-800 rounded-xl border border-gray-700 hover:border-blue-500 transition-all text-center">
+                    <div class="text-2xl mb-2">🎮</div><div class="font-semibold text-sm">${games[id].name}</div>
+                </button>`).join('');
+        }
+
+        function showProducts(id) {
+            const g = games[id];
+            document.getElementById('game-selection').classList.add('hidden');
+            document.getElementById('product-list').classList.remove('hidden');
+            const container = document.getElementById('products-container');
+            if (g.comingSoon) {
+                container.innerHTML = `<h2 class="text-xl font-bold text-center text-blue-400 mb-4">${g.name}</h2><div class="text-center py-6 text-gray-400">Segera Hadir!</div>`;
+            } else {
+                container.innerHTML = `<h2 class="text-xl font-bold text-center text-blue-400 mb-4">${g.name.toUpperCase()}</h2>
+                    ${g.diamonds.map(i => `<div class="flex justify-between p-3 bg-gray-800 border border-gray-700 mb-2 rounded-lg"><span class="font-medium">${i.qty}</span><button onclick="contactCS('${g.name}','${i.qty}','${i.price}')" class="bg-blue-600 px-3 py-1 rounded text-sm">${i.price}</button></div>`).join('')}
+                    <div class="flex justify-between p-3 bg-blue-900/10 border border-blue-500/30 rounded-lg border-dashed text-blue-300"><span>Selebihnya?</span><button onclick="contactCS('${g.name}','Lainnya','Tanya CS')" class="bg-blue-600 px-3 py-1 rounded text-sm">Tanya CS</button></div>`;
+            }
+        }
+        function showGames() { document.getElementById('game-selection').classList.remove('hidden'); document.getElementById('product-list').classList.add('hidden'); }
+        function contactCS(g, i, p) { window.open(`https://wa.me/6285198080208?text=${encodeURIComponent('Halo Admin, saya ingin beli ' + i + ' untuk ' + g + ' (' + p + ')')}`, '_blank'); }
+        window.onload = initGameGrid;
+    </script>
+</body>
+</html>
